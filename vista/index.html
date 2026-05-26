@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reproductor Colaborativo - WebSocket</title>
+
+  <!-- Librerias WebSocket -->
+  <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+
+  <link rel="stylesheet" href="estilos.css">
+  <script src="funciones.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <h1>Websockects</h1>
+    <p class="subtitulo">Universidad del Cauca - Sistemas Distribuidos</p>
+  </header>
+
+ 
+  <section class="seccion-conexion">
+    <label for="nicknameInput">Nickname:</label>
+    <input type="text" id="nicknameInput" placeholder="Escribe tu nickname">
+
+    <button id="btnConectar" onclick="conectar()">Conectar</button>
+    <button id="btnDesconectar" onclick="desconectar()" disabled>Desconectar</button>
+
+    <span id="estadoConexion" class="estado">Desconectado</span>
+  </section>
+
+
+  <main class="contenido-principal">
+
+    <div class="columna">
+      <div class="tarjeta">
+        <h2>Reproductor</h2>
+
+        <div class="fila">
+          <label for="songSelect">Cancion:</label>
+          <select id="songSelect" disabled>
+            <option value="cancion_001">Bohemian Rhapsody - Queen</option>
+            <option value="cancion_002">Blinding Lights - The Weeknd</option>
+            <option value="cancion_003">Clocks - Coldplay</option>
+            <option value="cancion_004">Shape of You - Ed Sheeran</option>
+            <option value="cancion_005">Uptown Funk - Bruno Mars</option>
+          </select>
+        </div>
+
+        <div id="indicadorReproduccion" class="indicador-reproduccion">
+          <div id="discoBarra" class="disco-barra pausado"></div>
+          <span id="textoEstado">En pausa</span>
+        </div>
+
+        <!-- Botones de control -->
+        <div class="fila">
+          <button id="btnPlay" onclick="comenzarReproduccion()" disabled>Reproducir</button>
+          <button id="btnStop" onclick="detenerReproduccion()" disabled>Detener</button>
+        </div>
+
+        <!-- Botones de reaccion -->
+        <h3>Enviar reaccion</h3>
+        <div class="fila-reacciones">
+          <button class="btn-reaccion" disabled onclick="enviarReaccion(this, 'like')">👍</button>
+          <button class="btn-reaccion" disabled onclick="enviarReaccion(this, 'heart')">💖 </button>
+          <button class="btn-reaccion" disabled onclick="enviarReaccion(this, 'sad')">😢 </button>
+          <button class="btn-reaccion" disabled onclick="enviarReaccion(this, 'fun')">😆 </button>
+        </div>
+
+        
+        <div id="zonaReacciones" class="zona-burbujas">
+         
+        </div>
+      </div>
+    </div>
+
+    <
+    <div class="columna">
+
+      
+      <div class="tarjeta">
+        <h2>Oyentes activos</h2>
+        <p class="descripcion">Usuarios que estan reproduciendo la misma cancion.</p>
+        <div id="listaOyentes" class="lista-oyentes">
+          <span class="vacio">Sin oyentes aun</span>
+        </div>
+
+        <h3>Actividad reciente</h3>
+        <p class="descripcion">Quien se une o se va (Canal 2 y Canal 3).</p>
+        <div id="feedActividad" class="feed">
+          <!-- Las entradas aparecen aqui -->
+        </div>
+
+        <!-- Zona de burbujas de nicknames que se unen (Canal 2) -->
+        <div id="zonaNicknames" class="zona-burbujas">
+          <!-- Burbujas de nicknames -->
+        </div>
+      </div>
+
+      <!-- Panel inferior: reacciones recibidas (Canal 1) -->
+      <div class="tarjeta">
+        <h2>Reacciones recibidas</h2>
+        <p class="descripcion">Reacciones que mandan los oyentes (Canal 1).</p>
+        <div id="feedReacciones" class="feed">
+          <!-- Las reacciones aparecen aqui -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

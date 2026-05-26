@@ -1,0 +1,432 @@
+/* ================================================
+   ESTILOS - Reproductor Colaborativo WebSocket
+   Universidad del Cauca - Sistemas Distribuidos
+   ================================================ */
+
+/* ---- Variables de color ---- */
+:root {
+  --color-fondo:       #f4f6f8;
+  --color-tarjeta:     #ffffff;
+  --color-borde:       #d0d7de;
+  --color-texto:       #1a1a2e;
+  --color-texto-suave: #6c757d;
+  --color-verde:       #2e7d32;
+  --color-rojo:        #c62828;
+  --color-azul:        #1565c0;
+  --color-gris-btn:    #455a64;
+  --radio-borde:       8px;
+}
+
+/* ---- Reset basico ---- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  padding: 24px;
+  min-height: 100vh;
+}
+
+/* ================================================
+   CABECERA
+   ================================================ */
+header {
+  border-bottom: 2px solid var(--color-borde);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  color: var(--color-azul);
+  letter-spacing: 1px;
+}
+
+header .subtitulo {
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* ================================================
+   SECCION DE CONEXION
+   ================================================ */
+.seccion-conexion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 14px 18px;
+  margin-bottom: 24px;
+}
+
+.seccion-conexion label {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.seccion-conexion input {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 7px 12px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  width: 200px;
+}
+
+.seccion-conexion input:focus {
+  outline: 2px solid var(--color-azul);
+}
+
+/* Estado de conexion (texto) */
+.estado {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--color-rojo);
+  margin-left: auto;
+}
+
+.estado.conectado {
+  color: var(--color-verde);
+}
+
+/* ================================================
+   LAYOUT PRINCIPAL (dos columnas)
+   ================================================ */
+.contenido-principal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.columna {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ================================================
+   TARJETA
+   ================================================ */
+.tarjeta {
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tarjeta h2 {
+  font-size: 1.1rem;
+  color: var(--color-azul);
+  border-bottom: 1px solid var(--color-borde);
+  padding-bottom: 8px;
+}
+
+.tarjeta h3 {
+  font-size: 0.95rem;
+  color: var(--color-texto);
+  margin-top: 4px;
+}
+
+.descripcion {
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+  font-style: italic;
+}
+
+/* ================================================
+   FILA (elementos horizontales)
+   ================================================ */
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fila label {
+  font-size: 0.9rem;
+  font-weight: bold;
+  min-width: 60px;
+}
+
+select {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 7px 10px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  flex: 1;
+}
+
+select:focus {
+  outline: 2px solid var(--color-azul);
+}
+
+/* ================================================
+   BOTONES
+   ================================================ */
+button {
+  border: none;
+  border-radius: var(--radio-borde);
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Conectar */
+#btnConectar {
+  background-color: var(--color-verde);
+  color: white;
+}
+
+/* Desconectar */
+#btnDesconectar {
+  background-color: var(--color-rojo);
+  color: white;
+}
+
+/* Play */
+#btnPlay {
+  background-color: var(--color-azul);
+  color: white;
+}
+
+/* Stop */
+#btnStop {
+  background-color: var(--color-gris-btn);
+  color: white;
+}
+
+/* Botones de reaccion */
+.fila-reacciones {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-reaccion {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto);
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.btn-reaccion:not(:disabled):hover {
+  background-color: var(--color-azul);
+  color: white;
+  border-color: var(--color-azul);
+}
+
+/* Efecto al enviar reaccion */
+.btn-reaccion.activo {
+  background-color: var(--color-azul);
+  color: white;
+  transform: scale(1.1);
+}
+
+/* ================================================
+   INDICADOR DE REPRODUCCION
+   ================================================ */
+.indicador-reproduccion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+}
+
+/* Barra animada (efecto de reproduccion) */
+.disco-barra {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 24px;
+}
+
+.disco-barra::before,
+.disco-barra::after,
+.disco-barra span {
+  content: '';
+  display: block;
+  width: 4px;
+  border-radius: 2px;
+  background-color: var(--color-azul);
+}
+
+/* Cuando esta en pausa, sin animacion */
+.disco-barra.pausado {
+  opacity: 0.3;
+}
+
+/* ================================================
+   FEED (lista de eventos)
+   ================================================ */
+.feed {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  height: 130px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  background-color: var(--color-fondo);
+}
+
+/* Cada entrada del feed */
+.entrada-feed {
+  font-size: 0.82rem;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background-color: var(--color-tarjeta);
+  border-left: 3px solid var(--color-azul);
+  animation: entradaFeed 0.25s ease;
+}
+
+/* Entrada de tipo "sale" (detiene reproduccion) */
+.entrada-feed.salida {
+  border-left-color: var(--color-rojo);
+}
+
+/* Entrada de tipo reaccion */
+.entrada-feed.reaccion {
+  border-left-color: var(--color-verde);
+}
+
+@keyframes entradaFeed {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ================================================
+   LISTA DE OYENTES (tags de nicknames)
+   ================================================ */
+.lista-oyentes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 32px;
+}
+
+.tag-oyente {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 0.78rem;
+  font-weight: bold;
+  color: var(--color-azul);
+}
+
+.vacio {
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+  font-style: italic;
+}
+
+/* ================================================
+   ZONA DE BURBUJAS ANIMADAS
+   ================================================ */
+.zona-burbujas {
+  position: relative;
+  height: 60px;
+  overflow: hidden;
+}
+
+/* Burbuja de reaccion (sube de abajo hacia arriba) */
+.burbuja-reaccion {
+  position: absolute;
+  bottom: 0;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--color-azul);
+  background-color: #e3f0ff;
+  border: 1px solid var(--color-azul);
+  border-radius: 14px;
+  padding: 3px 10px;
+  pointer-events: none;
+  animation: subirBurbuja 2.5s ease-out forwards;
+}
+
+/* Burbuja de nickname que SE UNE (sube en S) */
+.burbuja-union {
+  position: absolute;
+  bottom: 0;
+  font-size: 0.82rem;
+  font-weight: bold;
+  color: var(--color-verde);
+  background-color: #e8f5e9;
+  border: 1px solid var(--color-verde);
+  border-radius: 14px;
+  padding: 3px 10px;
+  pointer-events: none;
+  animation: subirBurbujaS 2.5s ease-out forwards;
+}
+
+/* Burbuja de nickname que SE VA (baja de arriba hacia abajo) */
+.burbuja-salida {
+  position: absolute;
+  top: 0;
+  font-size: 0.82rem;
+  font-weight: bold;
+  color: var(--color-rojo);
+  background-color: #ffebee;
+  border: 1px solid var(--color-rojo);
+  border-radius: 14px;
+  padding: 3px 10px;
+  pointer-events: none;
+  animation: bajarBurbuja 2.5s ease-out forwards;
+}
+
+/* Animacion: sube recto y desaparece */
+@keyframes subirBurbuja {
+  0%   { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-55px); }
+}
+
+/* Animacion: sube en forma de S y desaparece */
+@keyframes subirBurbujaS {
+  0%   { opacity: 1; transform: translate(0, 0); }
+  30%  { transform: translate(15px, -18px); }
+  60%  { transform: translate(-10px, -36px); }
+  100% { opacity: 0; transform: translate(5px, -55px); }
+}
+
+/* Animacion: baja y desaparece */
+@keyframes bajarBurbuja {
+  0%   { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(50px); }
+}
+
+/* ================================================
+   RESPONSIVO
+   ================================================ */
+@media (max-width: 700px) {
+  .contenido-principal {
+    grid-template-columns: 1fr;
+  }
+}
